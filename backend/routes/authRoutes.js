@@ -2,7 +2,6 @@
 const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
-const crypto = require("node:crypto");
 const { rateLimit } = require("express-rate-limit");
 
 const Admin = require("../models/Admin");
@@ -116,7 +115,7 @@ router.get("/me", protect, (req, res) => {
   });
 });
 
-// FORGOT PASSWORD - RECOVERY CODE
+// FORGOT PASSWORD - REUSABLE RECOVERY CODE
 router.post(
   "/forgot-password",
   recoveryLimiter,
@@ -129,7 +128,6 @@ router.post(
         confirmPassword
       } = req.body;
 
-      // VALIDATE INPUT
       if (
         typeof email !== "string" ||
         typeof recoveryCode !== "string" ||
@@ -154,17 +152,13 @@ router.post(
         });
       }
 
-      if (newPassword.length < 12) {
+      if (
+        newPassword.length < 12 ||
+        newPassword.length > 128
+      ) {
         return res.status(400).json({
           success: false,
-          message: "New password must contain at least 12 characters."
-        });
-      }
-
-      if (newPassword.length > 128) {
-        return res.status(400).json({
-          success: false,
-          message: "Password is too long."
+          message: "Password must contain 12 to 128 characters."
         });
       }
 
@@ -175,12 +169,10 @@ router.post(
         });
       }
 
-      // FIND ADMIN AND RECOVERY HASH
       const admin = await Admin.findOne({
         email: email.trim().toLowerCase()
       }).select("+recoveryCodeHash");
 
-      // SAME GENERAL ERROR FOR INVALID ACCOUNT OR CODE
       if (!admin || !admin.recoveryCodeHash) {
         return res.status(400).json({
           success: false,
@@ -188,7 +180,7 @@ router.post(
         });
       }
 
-      // VERIFY RECOVERY CODE
+      // VERIFY THE SAME RECOVERY CODE EVERY TIME
       const codeMatches = await bcrypt.compare(
         recoveryCode.trim().toUpperCase(),
         admin.recoveryCodeHash
@@ -201,47 +193,20 @@ router.post(
         });
       }
 
-      // GENERATE NEW ONE-TIME RECOVERY CODE
-      const newRecoveryCode = crypto
-        .randomBytes(32)
-        .toString("hex")
-        .toUpperCase();
-
-      // HASH BOTH PASSWORD AND NEW RECOVERY CODE
+      // UPDATE PASSWORD ONLY
       const hashedPassword = await bcrypt.hash(
         newPassword,
         12
       );
 
-      const hashedRecoveryCode = await bcrypt.hash(
-        newRecoveryCode,
-        12
-      );
-
-      // UPDATE ADMIN ACCOUNT
       admin.password = hashedPassword;
-      admin.recoveryCodeHash = hashedRecoveryCode;
-      admin.recoveryCodeCreatedAt = new Date();
       admin.tokenVersion = (admin.tokenVersion || 0) + 1;
 
       await admin.save();
 
-      // UPDATE SETTINGS PROFILE EMAIL
-      await require("../models/AppSettings").findByIdAndUpdate(
-        "employease",
-        {
-          $set: {
-            "profile.email": admin.email
-          }
-        }
-      );
-
-      // RETURN NEW RECOVERY CODE ONCE
       res.status(200).json({
         success: true,
-        message: "Password reset successful!",
-        newRecoveryCode,
-        note: "Save your new recovery code securely. It will not be shown again."
+        message: "Password reset successful! Your recovery code remains unchanged."
       });
 
     } catch (error) {
