@@ -1,0 +1,268 @@
+
+.employees-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.employee-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.employee-summary > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 19px;
+  border: 1px solid #282a3a;
+  background: #131522;
+  border-radius: 12px;
+}
+
+.employee-summary-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  color: #b69bff;
+  background: #30234f;
+  border-radius: 11px;
+}
+
+.employee-summary-icon.green {
+  color: #60d9aa;
+  background: #17382e;
+}
+
+.employee-summary-icon.blue {
+  color: #76b9ff;
+  background: #1c304a;
+}
+
+.employee-summary strong {
+  display: block;
+  color: #f5f3ff;
+  font-size: 22px;
+}
+
+.employee-summary span {
+  display: block;
+  color: #85889d;
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.employee-directory {
+  background: #131522;
+  border: 1px solid #282a3a;
+  border-radius: 13px;
+  overflow: visible;
+}
+
+.directory-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px;
+  border-bottom: 1px solid #282a3a;
+}
+
+.directory-heading h2 {
+  color: #f0eef8;
+  font-size: 15px;
+}
+
+.directory-heading p {
+  color: #85889d;
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+.directory-toolbar {
+  display: flex;
+  gap: 12px;
+  padding: 18px 22px;
+}
+
+.directory-search,
+.directory-filter {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border: 1px solid #303246;
+  border-radius: 8px;
+  color: #85889d;
+  background: #191c2a;
+}
+
+.directory-search {
+  flex: 1;
+}
+
+.directory-search input {
+  width: 100%;
+  outline: none;
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 11px;
+}
+
+.directory-filter select {
+  outline: none;
+  border: 0;
+  background: transparent;
+  color: #c1bfd0;
+  font-size: 11px;
+  min-width: 100px;
+}
+
+.directory-filter option {
+  background: #171927;
+}
+
+.employee-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.employee-actions > button,
+.action-menu-wrap > button {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  color: #9295a9;
+  padding: 6px;
+  border-radius: 6px;
+}
+
+.employee-actions button:hover {
+  color: #b69bff;
+  background: #28243b;
+}
+
+.action-menu-wrap {
+  position: relative;
+}
+
+.action-dropdown {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  top: 30px;
+  min-width: 105px;
+  padding: 5px;
+  background: #25283a;
+  border: 1px solid #3a3c50;
+  border-radius: 8px;
+  box-shadow: 0 8px 25px #0008;
+}
+
+.action-dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px;
+  border: 0;
+  background: transparent;
+  color: #ff9292;
+  font-size: 11px;
+  border-radius: 5px;
+}
+
+.action-dropdown button:hover {
+  background: #3b2531;
+}
+
+.view-profile {
+  text-align: center;
+  padding: 15px 0 22px;
+  border-bottom: 1px solid #303246;
+  margin-bottom: 16px;
+}
+
+.employee-avatar.large {
+  width: 65px;
+  height: 65px;
+  font-size: 18px;
+  margin: 0 auto 12px;
+}
+
+.view-profile h3 {
+  font-size: 17px;
+  color: #fff;
+  margin-bottom: 5px;
+}
+
+.view-profile p {
+  color: #9295a9;
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+
+.profile-detail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #303246;
+  border-radius: 8px;
+  margin: 10px 0;
+  color: #a78bfa;
+}
+
+.profile-detail small {
+  display: block;
+  color: #85889d;
+  font-size: 10px;
+  margin-bottom: 5px;
+}
+
+.profile-detail strong {
+  display: block;
+  color: #e9eaf2;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.full-button {
+  width: 100%;
+  margin-top: 15px;
+}
+
+@media (max-width: 700px) {
+  .employee-summary {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .directory-heading {
+    padding: 16px;
+    gap: 10px;
+  }
+
+  .directory-heading .primary-button {
+    font-size: 10px;
+    padding: 9px;
+    white-space: nowrap;
+  }
+
+  .directory-toolbar {
+    padding: 13px;
+    gap: 7px;
+  }
+
+  .directory-filter {
+    padding: 9px;
+  }
+
+  .directory-filter select {
+    min-width: 75px;
+  }
+}
